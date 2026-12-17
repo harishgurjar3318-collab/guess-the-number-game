@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="game-icon">🎯</div>
+
+        <h1>Guess The Number</h1>
+        <p class="subtitle">
+            Can you guess the secret number?
+        </p>
+
+        <div class="number-range">
+            Guess a number between <strong>1 - 100</strong>
+        </div>
+
+        <form id="guessForm">
+            <input
+                type="number"
+                id="guessInput"
+                placeholder="Enter your guess"
+                min="1"
+                max="100"
+                required
+            >
+
+            <button type="submit" id="guessBtn">
+                Check My Guess
+            </button>
+        </form>
+
+        <div id="message" class="message">
+            Let's start the game! Good Luck 🍀
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <span>Attempts</span>
+                <h2 id="attempts">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <span>Score</span>
+                <h2 id="score">100</h2>
+            </div>
+        </div>
+
+        <button id="restartBtn" class="restart-btn">
+            🔄 New Game
+        </button>
+
+        <p class="footer">
+            Made with ❤️ | Guess The Number Game
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
