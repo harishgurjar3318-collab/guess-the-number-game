@@ -1,65 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guess The Number Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number | Game Zone</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#">🎯 Number Quest</a>
+      <button class="btn secondary small" id="recordsBtn">🏆 Records</button>
+    </header>
 
-    <div class="game-container">
-        <div class="game-icon">🎯</div>
+    <main>
+      <section class="hero">
+        <span class="eyebrow">✦ THINK • GUESS • WIN ✦</span>
+        <h1>Guess the <span>Number!</span></h1>
+        <p>Trust your instincts. Find the secret number.</p>
+      </section>
 
-        <h1>Guess The Number</h1>
-        <p class="subtitle">
-            Can you guess the secret number?
-        </p>
+      <section class="card setup" id="setup">
+        <h2>🚀 Ready to Play?</h2>
+        <label for="playerName">Enter your name</label>
+        <input id="playerName" maxlength="30"
+          placeholder="e.g. Harish" autocomplete="given-name">
 
-        <div class="number-range">
-            Guess a number between <strong>1 - 100</strong>
+        <label>Choose difficulty</label>
+        <div class="levels">
+          <button class="level selected" data-level="easy">
+            <span>🌱</span><b>Easy</b><small>1–50</small>
+            <small>10 attempts · 60 sec</small>
+          </button>
+          <button class="level" data-level="medium">
+            <span>⚡</span><b>Medium</b><small>1–100</small>
+            <small>7 attempts · 45 sec</small>
+          </button>
+          <button class="level" data-level="hard">
+            <span>🔥</span><b>Hard</b><small>1–200</small>
+            <small>5 attempts · 30 sec</small>
+          </button>
         </div>
 
-        <form id="guessForm">
-            <input
-                type="number"
-                id="guessInput"
-                placeholder="Enter your guess"
-                min="1"
-                max="100"
-                required
-            >
+        <button class="btn primary full" id="startBtn">Start Game →</button>
+        <p class="error" id="setupError" role="alert"></p>
+      </section>
 
-            <button type="submit" id="guessBtn">
-                Check My Guess
-            </button>
-        </form>
-
-        <div id="message" class="message">
-            Let's start the game! Good Luck 🍀
+      <section class="card game hidden" id="game">
+        <div class="game-heading">
+          <div>
+            <span class="muted">PLAYER</span>
+            <h2 id="welcome">Player</h2>
+          </div>
+          <span class="pill" id="levelBadge">EASY</span>
         </div>
 
         <div class="stats">
-            <div class="stat-box">
-                <span>Attempts</span>
-                <h2 id="attempts">0</h2>
-            </div>
-
-            <div class="stat-box">
-                <span>Score</span>
-                <h2 id="score">100</h2>
-            </div>
+          <div class="stat">
+            <span>⏱️ Time left</span>
+            <strong id="timer">60s</strong>
+          </div>
+          <div class="stat">
+            <span>🎯 Attempts left</span>
+            <strong id="attempts">10</strong>
+          </div>
+          <div class="stat">
+            <span>🏅 Best score</span>
+            <strong id="bestScore">0</strong>
+          </div>
         </div>
 
-        <button id="restartBtn" class="restart-btn">
-            🔄 New Game
-        </button>
+        <div class="secret">
+          <span>THE SECRET NUMBER IS BETWEEN</span>
+          <strong id="range">1 — 50</strong>
+          <div class="question">?</div>
+        </div>
 
-        <p class="footer">
-            Made with ❤️ | Guess The Number Game
+        <p class="message" id="message" aria-live="polite">
+          Enter your first guess!
         </p>
-    </div>
 
-    <script src="script.js"></script>
+        <form id="guessForm" class="guess-form">
+          <label for="guessInput">Your guess</label>
+          <div class="guess-row">
+            <input id="guessInput" type="number" placeholder="Enter number"
+              required>
+            <button class="btn primary" type="submit">Guess!</button>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button class="btn secondary" id="hintBtn">💡 Get Hint</button>
+          <button class="btn secondary" id="restartBtn">↻ New Game</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="recordsPanel">
+        <div class="section-heading">
+          <h2>🏆 Player Records</h2>
+          <button class="btn secondary small" id="closeRecords">✕ Close</button>
+        </div>
+        <p class="muted">Your saved game history on this browser.</p>
+        <div id="recordsList"></div>
+        <button class="btn danger" id="clearRecords">Clear All Records</button>
+      </section>
+
+      <section class="card info">
+        <h2>Explore Game Zone</h2>
+        <p>Learn the rules or inspect the source code.</p>
+        <div class="actions">
+          <button class="btn secondary" id="howBtn">📖 How to Play</button>
+          <button class="btn secondary" id="codeBtn">💻 View All Code</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="howPanel">
+        <div class="section-heading">
+          <h2>📖 How to Play</h2>
+          <button class="btn secondary small" data-close="howPanel">✕</button>
+        </div>
+        <ol class="instructions">
+          <li>Enter your name and select a difficulty.</li>
+          <li>Click Start Game to begin.</li>
+          <li>Enter a number within the displayed range.</li>
+          <li>Follow the hints: too low or too high.</li>
+          <li>Use Get Hint if you need help.</li>
+          <li>Find the number before your time or attempts run out.</li>
+          <li>Your completed games are saved in Player Records.</li>
+        </ol>
+        <p class="muted">Easy: 10 attempts · Medium: 7 · Hard: 5.</p>
+      </section>
+
+      <section class="card hidden" id="codePanel">
+        <div class="section-heading">
+          <h2>💻 Game Source Code</h2>
+          <button class="btn secondary small" data-close="codePanel">✕</button>
+        </div>
+        <p class="muted">View the complete code used by this game.</p>
+        <div class="code-tabs">
+          <button class="tab active" data-file="index.html">HTML</button>
+          <button class="tab" data-file="style.css">CSS</button>
+          <button class="tab" data-file="script.js">JavaScript</button>
+        </div>
+        <p id="codeStatus" class="muted">Loading source files...</p>
+        <pre class="code-output"><code id="codeOutput"></code></pre>
+        <button class="btn primary" id="copyCode">📋 Copy This Code</button>
+      </section>
+    </main>
+
+    <footer>Made with 💜 using HTML, CSS & JavaScript</footer>
+  </div>
 </body>
 </html>
